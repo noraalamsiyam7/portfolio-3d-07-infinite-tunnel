@@ -1,85 +1,493 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mim Chowdhury — Content Creator & Video Editor | Portfolio 3D 07 Infinite Tunnel (Demo)</title>
-<meta name="description" content="Demo portfolio 07: Infinite Tunnel. Short-form videos and brand content built to stop the scroll and start conversations.">
-<meta property="og:title" content="Mim Chowdhury — Content Creator & Video Editor"><meta property="og:description" content="Short-form videos and brand content built to stop the scroll and start conversations."><meta property="og:type" content="website">
-<style>:root{--bg:#030712;--panel:rgba(15,23,42,.78);--ink:#f8fafc;--muted:#94a3b8;--accent:#facc15;--accent2:#fb7185;--font:Inter,system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);overflow-x:hidden}
-a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
-header{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}.logo{font-weight:900;letter-spacing:.02em}.logo b{color:var(--accent)}
-.links{display:flex;gap:20px;font-size:15px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#08110a;font-weight:800;border:0;box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 38%,transparent)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);box-shadow:none}
-.hero{min-height:100svh;display:grid;align-items:center;padding:118px 0 72px;position:relative;isolation:isolate}
-#scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.95}.hero:after{content:'';position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,var(--bg));z-index:-1}
-.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);color:var(--muted);font-size:14px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
-h1{font-size:clamp(44px,8vw,96px);line-height:.95;margin:22px 0 16px;letter-spacing:-.04em;max-width:900px}h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(18px,2.4vw,24px);line-height:1.55;color:var(--muted);max-width:720px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;max-width:760px}.stat,.card{background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:22px;padding:20px;backdrop-filter:blur(14px)}
-.stat strong{font-size:30px;display:block}.stat span,.card p{color:var(--muted);line-height:1.6}
-section{padding:84px 0}h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.03em;margin:0 0 14px}.sub{color:var(--muted);font-size:18px;line-height:1.65;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.card{transform-style:preserve-3d;transition:transform .35s ease,border-color .35s}.card:hover{transform:perspective(900px) rotateX(4deg) rotateY(-5deg) translateY(-6px);border-color:var(--accent)}
-.thumb{height:170px;border-radius:16px;margin-bottom:18px;background:radial-gradient(circle at 25% 20%,var(--accent),transparent 34%),radial-gradient(circle at 80% 30%,var(--accent2),transparent 38%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 55%,#111),color-mix(in srgb,var(--accent2) 55%,#111));position:relative;overflow:hidden}
-.thumb:after{content:attr(data-n);position:absolute;right:16px;bottom:8px;font-size:64px;font-weight:900;color:rgba(255,255,255,.35)}
-.tag{display:inline-block;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:13px;font-weight:700}
-.process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}.step{padding:20px;border-radius:20px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}.step b{color:var(--accent);font-size:28px}
-.faq details{background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:16px;padding:18px 20px;margin-top:12px}.faq summary{cursor:pointer;font-weight:800;min-height:28px}.faq p{color:var(--muted);line-height:1.65}
-.cta{text-align:center;padding:56px 24px;border-radius:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,var(--panel)),color-mix(in srgb,var(--accent2) 24%,var(--panel)));border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-footer{padding:34px 0 96px;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-.stickybar{display:none}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
-@media(max-width:820px){.links{display:none}.grid,.process{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.stat span{font-size:12px}section{padding:60px 0}.stickybar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}.stickybar a{min-height:52px;display:grid;place-items:center;border-radius:16px;font-weight:900;background:var(--accent);color:#08110a}.stickybar a:last-child{background:var(--panel);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);backdrop-filter:blur(14px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-</style></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mim Chowdhury — Content Creator, Dhaka | Portfolio Demo 07 Y2K Retro OS</title>
+<meta name="description" content="DEMO portfolio 07: a Y2K retro-OS desktop for fictional Dhaka content creator Mim Chowdhury, with an animated chrome 3D torus, draggable windows and a live taskbar clock.">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Tahoma,Verdana,Arial,sans-serif;font-size:16px;line-height:1.55;color:#172554;overflow-x:hidden;padding-bottom:92px;
+background:
+ radial-gradient(ellipse 420px 120px at 12% 12%,rgba(255,255,255,.95) 0 45%,transparent 72%),
+ radial-gradient(ellipse 520px 150px at 88% 8%,rgba(255,255,255,.9) 0 42%,transparent 72%),
+ radial-gradient(ellipse 460px 130px at 72% 34%,rgba(255,255,255,.55) 0 45%,transparent 72%),
+ radial-gradient(ellipse 380px 110px at 20% 58%,rgba(255,255,255,.5) 0 45%,transparent 72%),
+ linear-gradient(180deg,#38bdf8 0%,#7dd3fc 28%,#c4b5fd 62%,#fbcfe8 100%);
+background-attachment:fixed}
+a{color:#1d4ed8}
+:focus-visible{outline:3px solid #111827;outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:14px 18px;z-index:99;border-radius:10px}
+.skip:focus{left:8px}
+.desktop{max-width:1280px;margin:0 auto;padding:22px 18px 10px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;align-items:start}
+/* desktop icons */
+.icons{position:sticky;top:18px;display:grid;gap:10px}
+.icon-btn{min-height:84px;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.28);backdrop-filter:blur(6px);border-radius:16px;color:#0f172a;font:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;box-shadow:0 8px 20px rgba(30,64,175,.22)}
+.icon-btn:hover{background:rgba(255,255,255,.55)}
+.icon-btn svg{width:38px;height:38px;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 rgba(15,23,42,.25))}
+.demo-tag{justify-self:center;background:#111827;color:#fde68a;font-weight:800;letter-spacing:.12em;padding:8px 12px;border-radius:999px;font-size:13px;border:2px dashed #fde68a}
+/* windows */
+.windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;min-width:0}
+.window{background:linear-gradient(180deg,#ffffff,#e0f2fe 130%);border:3px solid #1e3a8a;border-radius:18px;box-shadow:8px 10px 0 rgba(30,58,138,.35),0 24px 50px rgba(15,23,42,.28);overflow:hidden;position:relative;min-width:0}
+.window.wide{grid-column:1/-1}
+.window.max{grid-column:1/-1}
+.window.hidden-win{display:none}
+.titlebar{min-height:60px;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 16px;color:#fff;cursor:grab;touch-action:none;user-select:none;
+background:linear-gradient(90deg,#1d4ed8,#7c3aed 48%,#ec4899)}
+.titlebar:active{cursor:grabbing}
+.titlebar .t{font-weight:800;letter-spacing:.02em;flex:1;min-width:0;overflow-wrap:anywhere;text-shadow:1px 1px 0 rgba(0,0,0,.35)}
+.win-controls{display:flex;gap:6px;flex:none}
+.win-controls button{width:48px;height:48px;min-width:48px;border-radius:12px;border:2px solid rgba(255,255,255,.9);background:linear-gradient(180deg,#fff,#bfdbfe);color:#1e3a8a;font-size:20px;font-weight:900;cursor:pointer;line-height:1;box-shadow:inset 0 -4px 0 rgba(30,58,138,.25)}
+.win-controls button:hover{background:linear-gradient(180deg,#fff,#fbcfe8)}
+.win-body{padding:22px}
+.window.min .win-body{display:none}
+h1,h2,h3{line-height:1.12;margin:0 0 12px}
+h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:20px}
+p{margin:0 0 14px}
+.chrome{font-size:clamp(40px,7vw,76px);letter-spacing:-.02em;background:linear-gradient(180deg,#fff 0%,#bae6fd 28%,#2563eb 47%,#f0abfc 52%,#fdf4ff 68%,#7c3aed 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 rgba(30,58,138,.55)) drop-shadow(0 10px 18px rgba(124,58,237,.35))}
+.eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#6d28d9}
+.lead{font-size:18px;max-width:62ch}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:stretch}
+.stage{position:relative;border:3px inset #93c5fd;border-radius:16px;overflow:hidden;min-height:380px;background:linear-gradient(180deg,#7dd3fc,#e0e7ff 55%,#fbcfe8);box-shadow:inset 0 0 60px rgba(255,255,255,.65)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .cap{position:absolute;left:12px;bottom:12px;background:rgba(17,24,39,.82);color:#fff;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;max-width:calc(100% - 24px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border-radius:14px;border:3px solid #1e3a8a;background:linear-gradient(180deg,#fff,#bfdbfe);color:#172554;font-weight:800;text-decoration:none;box-shadow:4px 4px 0 #1e3a8a;cursor:pointer;font:inherit}
+.btn.primary{background:linear-gradient(180deg,#86efac,#22c55e);color:#052e16}
+.btn.pink{background:linear-gradient(180deg,#fbcfe8,#ec4899);color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.3)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1e3a8a}
+.stickers{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.sticker{display:inline-block;padding:9px 14px;border-radius:999px;border:2px solid #111827;font-weight:800;font-size:14px;box-shadow:3px 3px 0 #111827;transform:rotate(-2deg)}
+.sticker:nth-child(2){background:#fde68a;transform:rotate(2deg)}
+.sticker:nth-child(1){background:#f9a8d4}.sticker:nth-child(3){background:#a5f3fc;transform:rotate(-1deg)}.sticker:nth-child(4){background:#bbf7d0;transform:rotate(3deg)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat{background:#fff;border:2px solid #93c5fd;border-radius:14px;padding:14px;text-align:center;box-shadow:inset 0 -6px 0 #dbeafe}
+.stat b{display:block;font-size:26px;color:#6d28d9}.stat span{font-size:13px;font-weight:700;color:#475569}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:2px solid #c7d2fe;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px rgba(30,58,138,.16)}
+.thumb{height:150px;position:relative;display:flex;align-items:center;justify-content:center}
+.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,rgba(255,255,255,.85),transparent 34%),repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 10px,transparent 10px 20px)}
+.t1{background:linear-gradient(135deg,#f472b6,#7c3aed)}.t2{background:linear-gradient(135deg,#38bdf8,#2563eb)}.t3{background:linear-gradient(135deg,#fbbf24,#f97316)}.t4{background:linear-gradient(135deg,#34d399,#0ea5e9)}
+.play{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:24px;color:#6d28d9;box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.card .in{padding:16px}.meta{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#db2777}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#eef2ff;border:1px solid #a5b4fc;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.price{font-size:28px;font-weight:900;color:#1d4ed8}
+ul{margin:0 0 14px;padding-left:22px}li{margin:6px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{background:linear-gradient(180deg,#fff,#fef3c7);border:2px dashed #f59e0b;border-radius:14px;padding:16px}
+.step b.num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#7c3aed;color:#fff;font-size:20px;margin-bottom:10px}
+label{font-weight:800;display:block;margin:14px 0 6px}
+input,textarea,select{width:100%;min-height:52px;border:2px solid #93c5fd;border-radius:12px;padding:12px 14px;font:inherit;background:#fff;color:#172554}
+textarea{min-height:110px;resize:vertical}
+.guest-list{display:grid;gap:12px;margin-top:16px}
+.guest{background:#fffbeb;border:2px solid #fcd34d;border-radius:14px;padding:14px;transform:rotate(-.5deg)}
+.guest:nth-child(even){transform:rotate(.6deg);background:#fdf2f8;border-color:#f9a8d4}
+.note{background:#fef9c3;border:2px solid #eab308;border-radius:12px;padding:14px;font-weight:700}
+details{background:#fff;border:2px solid #c7d2fe;border-radius:14px;margin:10px 0}
+summary{min-height:52px;display:flex;align-items:center;padding:12px 16px;font-weight:800;cursor:pointer}
+details p{padding:0 16px 16px}
+footer{max-width:1280px;margin:0 auto;padding:18px;text-align:center;font-weight:700;color:#1e3a8a;text-shadow:0 1px 0 #fff}
+/* taskbar */
+.taskbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(219,234,254,.96),rgba(147,197,253,.96));border-top:3px solid #1e3a8a;box-shadow:0 -12px 30px rgba(30,58,138,.35);backdrop-filter:blur(8px)}
+.start-btn{min-height:54px;padding:10px 20px;border-radius:14px;border:3px solid #14532d;background:linear-gradient(180deg,#bbf7d0,#22c55e);font:inherit;font-weight:900;font-size:18px;color:#052e16;cursor:pointer;box-shadow:3px 3px 0 #14532d;flex:none}
+.task-nav{display:flex;gap:8px;flex:1;min-width:0;overflow-x:auto;padding:2px}
+.task-nav button,.task-wa{min-height:52px;flex:none;padding:10px 16px;border-radius:12px;border:2px solid #1e3a8a;background:linear-gradient(180deg,#fff,#dbeafe);font:inherit;font-weight:800;color:#172554;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.task-wa{background:linear-gradient(180deg,#86efac,#16a34a);color:#fff}
+.clock{flex:none;background:#111827;color:#a5f3fc;border-radius:12px;padding:10px 14px;font-weight:900;font-variant-numeric:tabular-nums;min-height:52px;display:flex;align-items:center}
+.start-menu{position:fixed;left:12px;bottom:86px;z-index:61;width:min(340px,calc(100vw - 24px));background:linear-gradient(180deg,#fff,#dbeafe);border:3px solid #1e3a8a;border-radius:18px;box-shadow:8px 10px 0 rgba(30,58,138,.4);padding:16px;display:none}
+.start-menu.open{display:block}
+.start-menu h2{font-size:22px}
+.start-menu button{width:100%;min-height:52px;margin:6px 0;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid #93c5fd;background:#fff;font:inherit;font-weight:800;cursor:pointer;color:#172554}
+@media(max-width:900px){
+ .desktop{grid-template-columns:1fr;padding:14px 12px 6px}
+ .icons{position:static;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .icon-btn{min-height:78px;font-size:13px}
+ .demo-tag{grid-column:1/-1}
+ .windows{grid-template-columns:1fr}
+ .hero-grid{grid-template-columns:1fr}
+ .stage{min-height:320px;order:-1}
+ .titlebar{cursor:default;touch-action:auto}
+ .cards{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:1fr}
+ .task-nav{display:none}
+ .win-body{padding:18px}
+ .clock{padding:10px;font-size:14px}
+ .start-btn{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .sticker,.guest{transform:none}
+}
+</style>
+</head>
 <body>
-<header><div class="wrap"><nav><a class="logo" href="#top">Mim<b>.</b> <small>#07</small></a><div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a></div><a class="btn" href="#contact">WhatsApp</a></nav></div></header>
-<main id="top">
-<section class="hero"><canvas id="scene" data-scene="tunnel" aria-hidden="true"></canvas><div class="wrap">
-<span class="eyebrow"><span class="dot"></span> Available for new projects · Dhaka, Bangladesh · Demo #07 Infinite Tunnel</span>
-<h1>Mim Chowdhury<br><span class="grad">Content Creator & Video Editor</span></h1>
-<p class="lead">Short-form videos and brand content built to stop the scroll and start conversations.</p>
-<div class="actions"><a class="btn" href="#contact">Start on WhatsApp</a><a class="btn ghost" href="#work">View selected work</a></div>
-<div class="stats"><div class="stat"><strong>3+</strong><span>Demo case studies</span></div><div class="stat"><strong>48h</strong><span>Demo reply target</span></div><div class="stat"><strong>100%</strong><span>Mobile-first design</span></div></div>
-</div></section>
-<section id="work"><div class="wrap"><h2 class="reveal">Selected work</h2><p class="sub reveal">Problem → work → outcome. All names, numbers and outcomes on this page are demo placeholders — replace with real, permitted client proof before launch.</p><div class="grid"><article class="card reveal"><div class="thumb" data-n="01"></div><span class="tag">Demo case study</span><h3>Cafe Reel Series</h3><p>30 hooks for local food brands.<br><strong>Demo outcome: consistent weekly content</strong></p></article><article class="card reveal"><div class="thumb" data-n="02"></div><span class="tag">Demo case study</span><h3>Product Launch Teaser</h3><p>Before/after transformation edit.<br><strong>Demo outcome: launch-day attention</strong></p></article><article class="card reveal"><div class="thumb" data-n="03"></div><span class="tag">Demo case study</span><h3>Creator Media Kit</h3><p>Audience stats and packages.<br><strong>Demo outcome: brands can book fast</strong></p></article></div></div></section>
-<section id="services"><div class="wrap"><h2 class="reveal">Services</h2><p class="sub reveal">Clear offers so visitors know exactly what they can book.</p><div class="grid"><article class="card reveal"><span class="tag">Service 1</span><h3>Reels &amp; Shorts</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article><article class="card reveal"><span class="tag">Service 2</span><h3>Video Editing</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article><article class="card reveal"><span class="tag">Service 3</span><h3>Brand Content</h3><p>Demo service description. Replace with the client's real offer, process, timeline, and starting price if they want it public.</p></article></div></div></section>
-<section id="process"><div class="wrap"><h2 class="reveal">Simple process</h2><div class="process">
-<div class="step reveal"><b>01</b><h3>Listen</h3><p>Goal, audience and deadline on WhatsApp.</p></div>
-<div class="step reveal"><b>02</b><h3>Preview</h3><p>Phone-first design preview for approval.</p></div>
-<div class="step reveal"><b>03</b><h3>Build</h3><p>Content, pages, forms and tracking.</p></div>
-<div class="step reveal"><b>04</b><h3>Launch</h3><p>Test every button, then publish and hand over.</p></div></div></div></section>
-<section id="faq"><div class="wrap faq"><h2 class="reveal">Questions</h2>
-<details class="reveal"><summary>How do I start?</summary><p>Tap WhatsApp and send your goal, deadline and any reference you like. Demo note: replace the placeholder contact with the client's real number.</p></details>
-<details class="reveal"><summary>Can I edit it myself later?</summary><p>Yes — the premium version can include an admin panel for text, photos, projects, prices and FAQ.</p></details>
-<details class="reveal"><summary>Is this a real person?</summary><p>No. This is demo portfolio #07 (Infinite Tunnel) with fictional demo details, created to choose a design direction.</p></details>
-</div></section>
-<section id="contact"><div class="wrap"><div class="cta reveal"><h2>Let's build yours</h2><p class="sub" style="margin:auto">One tap to WhatsApp, or send the form details: name, service, budget range and deadline.</p><div class="actions" style="justify-content:center"><a class="btn" href="#contact" aria-label="WhatsApp placeholder">WhatsApp (add real number)</a><a class="btn ghost" href="#work">See work again</a></div></div></div></section>
-</main>
-<footer><div class="wrap">© Demo Portfolio #07 — Infinite Tunnel · Mim Chowdhury · Dhaka, Bangladesh · Fictional demo details, replace before client launch.</div></footer>
-<div class="stickybar"><a href="#contact">WhatsApp</a><a href="#work">View Work</a></div>
+<a class="skip" href="#about">Skip to content</a>
+<div class="desktop">
+  <nav class="icons" aria-label="Desktop icons">
+    <span class="demo-tag">★ DEMO ★</span>
+    <button class="icon-btn" data-open="about"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="30" fill="#fde68a" stroke="#111827" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="#f472b6" stroke="#111827" stroke-width="3"/><path d="M12 36c4-7 20-7 24 0" fill="#38bdf8" stroke="#111827" stroke-width="3"/></svg>About.exe</button>
+    <button class="icon-btn" data-open="projects"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="38" height="28" fill="#facc15" stroke="#111827" stroke-width="3"/><path d="M5 12l6-6h13l5 6" fill="#fde68a" stroke="#111827" stroke-width="3"/></svg>Videos</button>
+    <button class="icon-btn" data-open="services"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5 12 13 1-10 9 3 13-11-7-11 7 3-13L6 17l13-1z" fill="#f472b6" stroke="#111827" stroke-width="3"/></svg>Services</button>
+    <button class="icon-btn" data-open="guestbook"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="26" rx="6" fill="#a5f3fc" stroke="#111827" stroke-width="3"/><path d="M14 35l-2 8 12-8" fill="#a5f3fc" stroke="#111827" stroke-width="3"/><circle cx="16" cy="22" r="3" fill="#111827"/><circle cx="25" cy="22" r="3" fill="#111827"/><circle cx="34" cy="22" r="3" fill="#111827"/></svg>Guestbook</button>
+  </nav>
+
+  <main class="windows">
+    <!-- HERO / ABOUT -->
+    <section class="window wide" id="about" aria-labelledby="about-t">
+      <div class="titlebar"><span class="t" id="about-t">✦ Welcome_to_MimOS.exe — About</span>
+        <span class="win-controls"><button data-act="min" aria-label="Minimise About window">_</button><button data-act="max" aria-label="Maximise About window">□</button><button data-act="close" aria-label="Close About window">×</button></span></div>
+      <div class="win-body">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">DEMO portfolio · Serial 07 · Y2K Retro OS</p>
+            <h1 class="chrome">Mim<br>Chowdhury</h1>
+            <p class="lead"><strong>Content creator &amp; short-form video editor in Dhaka.</strong> I turn everyday Bangladeshi moments — rickshaw rides, cha stalls, campus chaos — into scroll-stopping Reels, Shorts and brand videos with bubble-pop energy.</p>
+            <div class="stickers"><span class="sticker">✿ 100% demo person</span><span class="sticker">Dhaka, Bangladesh</span><span class="sticker">Reels · Shorts · TikTok</span><span class="sticker">Booking: demo slots</span></div>
+            <div class="btns">
+              <a class="btn primary" href="https://wa.me/8801000000000?text=Hi%20Mim%20(DEMO)%2C%20I%20want%20a%20video%20package" target="_blank" rel="noopener">WhatsApp (placeholder)</a>
+              <a class="btn pink" href="#projects">▶ Watch the work</a>
+              <a class="btn" href="#services">See packages</a>
+            </div>
+            <div class="stats" aria-label="Demo statistics">
+              <div class="stat"><b>320+</b><span>demo videos edited</span></div>
+              <div class="stat"><b>48h</b><span>demo fast delivery</span></div>
+              <div class="stat"><b>12</b><span>demo brand collabs</span></div>
+              <div class="stat"><b>4.9★</b><span>demo client rating</span></div>
+            </div>
+          </div>
+          <div class="stage" aria-label="Animated chrome 3D torus with sparkles">
+            <canvas id="chrome3d"></canvas>
+            <span class="cap">◆ Live 3D chrome torus · drag windows on desktop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="window wide" id="projects" aria-labelledby="proj-t">
+      <div class="titlebar"><span class="t" id="proj-t">📁 My_Videos — Selected Projects (DEMO)</span>
+        <span class="win-controls"><button data-act="min" aria-label="Minimise Projects window">_</button><button data-act="max" aria-label="Maximise Projects window">□</button><button data-act="close" aria-label="Close Projects window">×</button></span></div>
+      <div class="win-body">
+        <h2>Videos that pop off the feed</h2>
+        <p class="lead">Every project below is fictional demo work, labelled as such — swap in real links, view counts and client permission before launch.</p>
+        <div class="cards">
+          <article class="card"><div class="thumb t1"><span class="play">▶</span></div><div class="in"><p class="meta">Demo · Food Reel Series</p><h3>“Cha Stall Diaries”</h3><p>Seven 30-second episodes shot around Dhaka tea stalls: hook in 2 seconds, captions burned in Bangla + English, cliffhanger ending every time.</p><div class="tagrow"><span class="tag">Hook writing</span><span class="tag">Captions</span><span class="tag">Sound design</span></div></div></article>
+          <article class="card"><div class="thumb t2"><span class="play">▶</span></div><div class="in"><p class="meta">Demo · Brand Collab</p><h3>Skincare launch, 3-video pack</h3><p>Unboxing, morning-routine and honest-review cuts from one shoot day — same footage, three different hooks for three audiences.</p><div class="tagrow"><span class="tag">UGC style</span><span class="tag">Product close-ups</span><span class="tag">CTA end-card</span></div></div></article>
+          <article class="card"><div class="thumb t3"><span class="play">▶</span></div><div class="in"><p class="meta">Demo · Campus Comedy</p><h3>“Exam Week Brain”</h3><p>Relatable student sketches with jump-cut pacing, meme stickers and a recurring character viewers came back for every Friday.</p><div class="tagrow"><span class="tag">Scripting</span><span class="tag">Jump cuts</span><span class="tag">Series format</span></div></div></article>
+          <article class="card"><div class="thumb t4"><span class="play">▶</span></div><div class="in"><p class="meta">Demo · Shop Promo</p><h3>Eid collection teaser</h3><p>15-second vertical teaser for a fictional boutique: outfit transitions on the beat, price reveal at second 10, WhatsApp order CTA.</p><div class="tagrow"><span class="tag">Transitions</span><span class="tag">Beat sync</span><span class="tag">Sales CTA</span></div></div></article>
+        </div>
+        <h3 style="margin-top:22px">How a video gets made</h3>
+        <div class="steps">
+          <div class="step"><b class="num">1</b><h3>Hook first</h3><p>We write the first 2 seconds before anything else. No hook, no video.</p></div>
+          <div class="step"><b class="num">2</b><h3>Shoot light</h3><p>Phone-first shooting plan: angles, props and a shot list you can finish in an afternoon.</p></div>
+          <div class="step"><b class="num">3</b><h3>Edit loud</h3><p>Captions, stickers, zooms and sound effects timed to keep thumbs off the scroll.</p></div>
+          <div class="step"><b class="num">4</b><h3>Post &amp; learn</h3><p>Caption, hashtags and posting time — then we read the retention graph together.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="window" id="services" aria-labelledby="serv-t">
+      <div class="titlebar"><span class="t" id="serv-t">★ Services_&_Prices.txt (DEMO)</span>
+        <span class="win-controls"><button data-act="min" aria-label="Minimise Services window">_</button><button data-act="max" aria-label="Maximise Services window">□</button><button data-act="close" aria-label="Close Services window">×</button></span></div>
+      <div class="win-body">
+        <h2>Pick your package</h2>
+        <p>Demo prices in taka — replace with real rates before publishing.</p>
+        <div class="cards" style="grid-template-columns:1fr">
+          <article class="card"><div class="in"><p class="meta">Starter · Demo</p><h3>4 Reels / month</h3><p class="price">৳8,000</p><ul><li>Editing from your phone footage</li><li>Bangla + English captions</li><li>2 revision rounds</li></ul><a class="btn" href="https://wa.me/8801000000000?text=Starter%20package%20(DEMO)" target="_blank" rel="noopener">Book Starter (demo)</a></div></article>
+          <article class="card"><div class="in"><p class="meta">Creator Pro · Demo · Popular</p><h3>12 Reels + hooks</h3><p class="price">৳20,000</p><ul><li>Hook + script help for every video</li><li>Cover/thumbnail design</li><li>Posting captions &amp; hashtags</li></ul><a class="btn pink" href="https://wa.me/8801000000000?text=Creator%20Pro%20package%20(DEMO)" target="_blank" rel="noopener">Book Pro (demo)</a></div></article>
+          <article class="card"><div class="in"><p class="meta">Brand Day · Demo</p><h3>One shoot, 5 videos</h3><p class="price">৳25,000</p><ul><li>Half-day shoot in Dhaka (demo)</li><li>5 edited vertical videos</li><li>Raw footage handed over</li></ul><a class="btn" href="https://wa.me/8801000000000?text=Brand%20Day%20(DEMO)" target="_blank" rel="noopener">Book Brand Day (demo)</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + NOW -->
+    <section class="window" id="faq" aria-labelledby="faq-t">
+      <div class="titlebar"><span class="t" id="faq-t">? Help_&_FAQ.hlp</span>
+        <span class="win-controls"><button data-act="min" aria-label="Minimise FAQ window">_</button><button data-act="max" aria-label="Maximise FAQ window">□</button><button data-act="close" aria-label="Close FAQ window">×</button></span></div>
+      <div class="win-body">
+        <h2>Before you press Start</h2>
+        <details open><summary>Do I need a camera?</summary><p>No — demo answer: a recent phone, daylight and a clean lens beat a fancy camera with a boring hook. I will send a simple shooting checklist.</p></details>
+        <details><summary>How fast is delivery?</summary><p>Demo timeline: first cut in 48 hours for editing packages, revisions within 24 hours. Real timelines depend on footage and feedback speed.</p></details>
+        <details><summary>Can you post for me?</summary><p>Demo answer: yes on Creator Pro — captions, hashtags and scheduling included. Account access is arranged safely, never by sharing passwords in chat.</p></details>
+        <details><summary>What if a video flops?</summary><p>We read the retention graph, find the drop-off second, and fix that exact moment in the next video. Flops are data, not drama.</p></details>
+        <p class="note">♪ Now playing (demo): lo-fi edit playlist · Currently editing: “Cha Stall Diaries” ep. 8 · Dhaka time is ticking in the taskbar ↓</p>
+      </div>
+    </section>
+
+    <!-- GUESTBOOK / CONTACT -->
+    <section class="window wide" id="guestbook" aria-labelledby="guest-t">
+      <div class="titlebar"><span class="t" id="guest-t">✉ Guestbook_&_Contact — sign here!</span>
+        <span class="win-controls"><button data-act="min" aria-label="Minimise Guestbook window">_</button><button data-act="max" aria-label="Maximise Guestbook window">□</button><button data-act="close" aria-label="Close Guestbook window">×</button></span></div>
+      <div class="win-body">
+        <h2>Sign my guestbook, start a project</h2>
+        <p class="lead">Like the old internet: leave your name and a message. This demo form only adds your note to this page — nothing is sent anywhere. For a real project, use the WhatsApp button.</p>
+        <form id="guest-form" novalidate>
+          <label for="g-name">Your name</label>
+          <input id="g-name" name="name" autocomplete="name" placeholder="e.g. Rafi from Uttara" required>
+          <label for="g-msg">Message / project idea</label>
+          <textarea id="g-msg" name="message" placeholder="I run a small shop and need 8 Reels a month…" required></textarea>
+          <label for="g-pack">Package you are eyeing</label>
+          <select id="g-pack" name="package"><option>Starter (demo)</option><option>Creator Pro (demo)</option><option>Brand Day (demo)</option><option>Just saying hi</option></select>
+          <div class="btns">
+            <button class="btn pink" type="submit">✎ Sign guestbook (demo)</button>
+            <a class="btn primary" href="https://wa.me/8801000000000?text=Hi%20Mim%20(DEMO)%2C%20lets%20make%20videos" target="_blank" rel="noopener">WhatsApp Mim (placeholder)</a>
+          </div>
+          <p id="g-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="guest-list" id="guest-list" aria-label="Guestbook entries">
+          <div class="guest"><strong>Demo guest · Tanvir</strong><p>“The captions alone doubled our watch time.” — fictional demo entry, replace with real, permitted words.</p></div>
+          <div class="guest"><strong>Demo guest · Shop owner, Mirpur</strong><p>“Shot on my phone, edited like TV.” — fictional demo entry.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>© <span id="year"></span> Mim Chowdhury — fictional DEMO portfolio 07 · Y2K Retro OS · No real person, prices or results.</footer>
+
+<div class="start-menu" id="start-menu" role="menu" aria-label="Start menu">
+  <h2>✦ MimOS Start</h2>
+  <p>Jump to a window:</p>
+  <button data-open="about">✿ About.exe</button>
+  <button data-open="projects">📁 My Videos</button>
+  <button data-open="services">★ Services &amp; Prices</button>
+  <button data-open="faq">? Help &amp; FAQ</button>
+  <button data-open="guestbook">✉ Guestbook &amp; Contact</button>
+  <p class="note">DEMO build — WhatsApp number is a placeholder.</p>
+</div>
+
+<div class="taskbar">
+  <button class="start-btn" id="start-btn" aria-haspopup="true" aria-expanded="false">⊞ Start</button>
+  <nav class="task-nav" aria-label="Open windows">
+    <button data-open="about">About</button><button data-open="projects">Videos</button><button data-open="services">Services</button><button data-open="guestbook">Guestbook</button>
+  </nav>
+  <a class="task-wa" href="https://wa.me/8801000000000?text=Hi%20Mim%20(DEMO)" target="_blank" rel="noopener">WhatsApp</a>
+  <span class="clock" id="clock" aria-label="Current time">--:--</span>
+</div>
+
 <script>
-const c=document.getElementById('scene'),x=c.getContext('2d');let W,H,t=0,mx=.5,my=.5;const scene=c.dataset.scene;
-const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-const accent2=getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim();
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let pts=Array.from({length:130},()=>({a:Math.random()*Math.PI*2,r:60+Math.random()*340,z:Math.random(),s:.4+Math.random()*1.8}));
-function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}size();addEventListener('resize',size);
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
-function draw(){t+=reduced?0:.008;x.clearRect(0,0,W,H);const cx=W*(.68+(mx-.5)*.05),cy=H*(.46+(my-.5)*.05),d=devicePixelRatio;
- // glowing core
- let g=x.createRadialGradient(cx,cy,0,cx,cy,340*d);g.addColorStop(0,accent+'55');g.addColorStop(.55,accent2+'22');g.addColorStop(1,'transparent');x.fillStyle=g;x.beginPath();x.arc(cx,cy,340*d,0,7);x.fill();
- // orbit rings
- for(let i=0;i<4;i++){x.save();x.translate(cx,cy);x.rotate(t*(i%2?-.35:.45)+i*.7);x.scale(1,.34+i*.08);x.strokeStyle=(i%2?accent2:accent)+'88';x.lineWidth=1.4*d;x.beginPath();x.arc(0,0,(120+i*62)*d,0,7);x.stroke();x.restore()}
- // projected points by scene
- pts.forEach((p,i)=>{let px,py,sc=1;
-  if(scene==='tunnel'){p.z-=.0035;if(p.z<.02)p.z=1;let k=1/(p.z+.08);px=cx+Math.cos(p.a)*p.r*k*.32*d;py=cy+Math.sin(p.a)*p.r*k*.22*d;sc=k*.55}
-  else if(scene==='ring'){let a=p.a+t*1.4;px=cx+Math.cos(a)*300*d;py=cy+Math.sin(a)*105*d;sc=1.4+Math.sin(a)}
-  else if(scene==='cube'){let a=p.a+t;px=cx+Math.cos(a)*p.r*.8*d;py=cy+Math.sin(a*2)*p.r*.34*d;sc=1.2}
-  else{let a=p.a+t*(.5+p.s*.25);px=cx+Math.cos(a)*p.r*d;py=cy+Math.sin(a)*p.r*.42*d;sc=.7+p.s}
-  x.globalAlpha=.35+.65*Math.abs(Math.sin(t*2+i));x.fillStyle=i%3?accent:accent2;x.beginPath();x.arc(px,py,Math.max(1,p.s*sc*d),0,7);x.fill();x.globalAlpha=1});
- if(!reduced)requestAnimationFrame(draw)}draw();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.14});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('.card').forEach(card=>{card.addEventListener('pointermove',e=>{if(reduced)return;const r=card.getBoundingClientRect(),rx=((e.clientY-r.top)/r.height-.5)*-8,ry=((e.clientX-r.left)/r.width-.5)*10;card.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
-</script></body></html>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- live clock ---------- */
+var clock = document.getElementById("clock");
+function tickClock(){
+  var d = new Date(), h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
+  var ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  clock.textContent = h + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0") + " " + ap;
+}
+tickClock(); setInterval(tickClock, 1000);
+
+/* ---------- windows: open / min / max / close / focus ---------- */
+var zTop = 10;
+function openWindow(id){
+  var w = document.getElementById(id); if(!w) return;
+  w.classList.remove("hidden-win","min"); w.style.zIndex = ++zTop;
+  w.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+}
+document.querySelectorAll("[data-open]").forEach(function(b){
+  b.addEventListener("click", function(){
+    openWindow(b.getAttribute("data-open"));
+    document.getElementById("start-menu").classList.remove("open");
+    document.getElementById("start-btn").setAttribute("aria-expanded","false");
+  });
+});
+document.querySelectorAll(".window").forEach(function(w){
+  w.addEventListener("pointerdown", function(){ w.style.zIndex = ++zTop; });
+  w.querySelectorAll("[data-act]").forEach(function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var act = btn.getAttribute("data-act");
+      if(act === "min") w.classList.toggle("min");
+      if(act === "max") w.classList.toggle("max");
+      if(act === "close"){ w.classList.add("hidden-win"); w.style.transform = ""; }
+    });
+  });
+});
+
+/* ---------- start menu ---------- */
+var startBtn = document.getElementById("start-btn"), startMenu = document.getElementById("start-menu");
+startBtn.addEventListener("click", function(){
+  var open = startMenu.classList.toggle("open");
+  startBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.addEventListener("click", function(e){
+  if(!startMenu.contains(e.target) && e.target !== startBtn){
+    startMenu.classList.remove("open"); startBtn.setAttribute("aria-expanded","false");
+  }
+});
+
+/* ---------- drag windows by title bar (desktop only) ---------- */
+var dragMQ = window.matchMedia("(min-width: 901px)");
+document.querySelectorAll(".window").forEach(function(w){
+  var bar = w.querySelector(".titlebar"), sx=0, sy=0, ox=0, oy=0, dragging=false;
+  bar.addEventListener("pointerdown", function(e){
+    if(!dragMQ.matches || e.target.closest("button")) return;
+    dragging = true; sx = e.clientX; sy = e.clientY;
+    var m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(w.style.transform || "");
+    ox = m ? parseFloat(m[1]) : 0; oy = m ? parseFloat(m[2]) : 0;
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+    var nx = Math.max(-260, Math.min(260, ox + e.clientX - sx));
+    var ny = Math.max(-160, Math.min(320, oy + e.clientY - sy));
+    w.style.transform = "translate(" + nx + "px," + ny + "px)";
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    bar.addEventListener(ev, function(){ dragging = false; });
+  });
+});
+
+/* ---------- guestbook (demo, local only) ---------- */
+var form = document.getElementById("guest-form");
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("g-name").value.trim();
+  var msg = document.getElementById("g-msg").value.trim();
+  var pack = document.getElementById("g-pack").value;
+  var status = document.getElementById("g-status");
+  if(!name || !msg){ status.textContent = "Please add your name and a message first."; return; }
+  var div = document.createElement("div"); div.className = "guest";
+  var strong = document.createElement("strong"); strong.textContent = name + " · " + pack;
+  var p = document.createElement("p"); p.textContent = "“" + msg + "”";
+  div.appendChild(strong); div.appendChild(p);
+  document.getElementById("guest-list").prepend(div);
+  status.textContent = "Signed! (Demo only — nothing was sent. Use WhatsApp for a real project.)";
+  form.reset();
+});
+
+/* ================================================================
+   Animated 3D chrome torus — custom canvas 3D projection.
+   Torus mesh -> rotate -> perspective project -> painter sort ->
+   metallic sky-reflection shading from surface normals.
+   DPR capped at 2; reduced-motion = one static frame;
+   fewer segments / sparkles on small screens.
+   ================================================================ */
+var canvas = document.getElementById("chrome3d");
+var ctx = canvas.getContext("2d");
+var W = 0, H = 0, DPR = 1, small = false;
+function resize(){
+  var r = canvas.parentElement.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(280, r.width); H = Math.max(300, r.height);
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  small = W < 520;
+  if(reduced) draw(2.4);
+}
+var stops = [[30,64,175],[56,189,248],[255,255,255],[240,171,252],[236,72,153],[124,58,237],[255,255,255],[125,211,252]];
+function chromeColor(t, shade){
+  t = ((t % 1) + 1) % 1;
+  var x = t * (stops.length - 1), i = Math.floor(x), f = x - i;
+  var a = stops[i], b = stops[Math.min(i+1, stops.length-1)];
+  var r = Math.round((a[0]+(b[0]-a[0])*f) * shade);
+  var g = Math.round((a[1]+(b[1]-a[1])*f) * shade);
+  var bl = Math.round((a[2]+(b[2]-a[2])*f) * shade);
+  return "rgb(" + Math.min(255,r) + "," + Math.min(255,g) + "," + Math.min(255,bl) + ")";
+}
+function draw(time){
+  ctx.clearRect(0,0,W,H);
+  /* sky glow + floor reflection pool */
+  var sky = ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"rgba(255,255,255,.55)"); sky.addColorStop(.55,"rgba(255,255,255,0)"); sky.addColorStop(1,"rgba(236,72,153,.28)");
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
+  var cx = W/2, cy = H*0.46, R = Math.min(W,H)*0.30;
+  var pool = ctx.createRadialGradient(cx,H*0.86,10,cx,H*0.86,R*1.7);
+  pool.addColorStop(0,"rgba(124,58,237,.45)"); pool.addColorStop(1,"rgba(124,58,237,0)");
+  ctx.fillStyle = pool;
+  ctx.beginPath(); ctx.ellipse(cx,H*0.86,R*1.7,R*0.34,0,0,Math.PI*2); ctx.fill();
+
+  var U = small ? 40 : 56, V = small ? 20 : 28;
+  var ax = 0.9 + Math.sin(time*0.35)*0.28, ay = time*0.55;
+  var cosX=Math.cos(ax), sinX=Math.sin(ax), cosY=Math.cos(ay), sinY=Math.sin(ay);
+  var pts = [];
+  for(var i=0;i<=U;i++){
+    pts.push([]);
+    var u = i/U*Math.PI*2;
+    for(var j=0;j<=V;j++){
+      var v = j/V*Math.PI*2;
+      var tube = R*0.42 * (1 + 0.14*Math.sin(u*3 + time*1.6)); /* blob morph */
+      var ring = R + tube*Math.cos(v);
+      var x = ring*Math.cos(u), y = ring*Math.sin(u), z = tube*Math.sin(v);
+      var nx = Math.cos(v)*Math.cos(u), ny = Math.cos(v)*Math.sin(u), nz = Math.sin(v);
+      /* rotate Y then X (point + normal) */
+      var x1 = x*cosY + z*sinY, z1 = -x*sinY + z*cosY;
+      var y2 = y*cosX - z1*sinX, z2 = y*sinX + z1*cosX;
+      var nx1 = nx*cosY + nz*sinY, nz1 = -nx*sinY + nz*cosY;
+      var ny2 = ny*cosX - nz1*sinX, nz2 = ny*sinX + nz1*cosX;
+      var persp = 620 / (620 + z2);
+      pts[i].push({x:cx + x1*persp, y:cy + y2*persp, z:z2, nx:nx1, ny:ny2, nz:nz2, u:u, v:v});
+    }
+  }
+  var faces = [];
+  for(var a=0;a<U;a++) for(var b=0;b<V;b++){
+    var p1=pts[a][b], p2=pts[a+1][b], p3=pts[a+1][b+1], p4=pts[a][b+1];
+    faces.push({p:[p1,p2,p3,p4], z:(p1.z+p2.z+p3.z+p4.z)/4,
+      ny:(p1.ny+p2.ny+p3.ny+p4.ny)/4, nz:(p1.nz+p2.nz+p3.nz+p4.nz)/4, u:p1.u});
+  }
+  faces.sort(function(f1,f2){ return f2.z - f1.z; });
+  faces.forEach(function(f){
+    var horizon = 0.5 + f.ny*0.5;               /* sky reflection band */
+    var fresnel = Math.pow(1 - Math.abs(f.nz), 2);
+    var shade = 0.72 + Math.max(0,-f.nz)*0.55 + fresnel*0.35;
+    ctx.beginPath();
+    ctx.moveTo(f.p[0].x,f.p[0].y);
+    for(var k=1;k<4;k++) ctx.lineTo(f.p[k].x,f.p[k].y);
+    ctx.closePath();
+    ctx.fillStyle = chromeColor(horizon + f.u*0.06, shade);
+    ctx.fill();
+  });
+  /* orbiting chrome bubbles */
+  var bubbles = small ? 4 : 7;
+  for(var n=0;n<bubbles;n++){
+    var ang = time*0.7 + n*(Math.PI*2/bubbles);
+    var bx = cx + Math.cos(ang)*R*1.55, by = cy + Math.sin(ang*1.3)*R*0.95;
+    var br = (small?13:18) + (n%3)*7;
+    var g = ctx.createRadialGradient(bx-br*0.4,by-br*0.45,2,bx,by,br);
+    g.addColorStop(0,"#ffffff"); g.addColorStop(.35,"#bae6fd"); g.addColorStop(.7,"#f0abfc"); g.addColorStop(1,"rgba(124,58,237,.85)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx,by,br,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.95)";
+    ctx.beginPath(); ctx.arc(bx-br*0.38,by-br*0.42,br*0.2,0,Math.PI*2); ctx.fill();
+  }
+  /* sparkle stars */
+  var sparks = small ? 18 : 36;
+  ctx.fillStyle = "#ffffff";
+  for(var s2=0;s2<sparks;s2++){
+    var seed = s2*137.5;
+    var px = (seed*7.3) % W, py = (seed*3.1) % (H*0.8);
+    var tw = reduced ? 1 : (0.45 + 0.55*Math.abs(Math.sin(time*2.2 + seed)));
+    var sr = 7*tw + 2;
+    ctx.save(); ctx.translate(px,py); ctx.globalAlpha = 0.55+0.45*tw;
+    ctx.beginPath();
+    ctx.moveTo(0,-sr); ctx.quadraticCurveTo(0,0,sr,0); ctx.quadraticCurveTo(0,0,0,sr);
+    ctx.quadraticCurveTo(0,0,-sr,0); ctx.quadraticCurveTo(0,0,0,-sr);
+    ctx.fill(); ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+}
+var raf = null, start = performance.now();
+function loop(now){
+  draw((now - start)/1000);
+  raf = requestAnimationFrame(loop);
+}
+resize();
+window.addEventListener("resize", resize);
+if(!reduced){
+  raf = requestAnimationFrame(loop);
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ if(raf) cancelAnimationFrame(raf); raf = null; }
+    else if(!raf){ start = performance.now() - 2400; raf = requestAnimationFrame(loop); }
+  });
+}
+})();
+</script>
+</body>
+</html>
