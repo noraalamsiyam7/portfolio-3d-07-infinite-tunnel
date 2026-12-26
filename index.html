@@ -122,6 +122,16 @@ footer{max-width:1280px;margin:0 auto;padding:18px;text-align:center;font-weight
  *,*::before,*::after{animation:none!important;transition:none!important}
  .sticker,.guest{transform:none}
 }
+
+/* WOW 07: elastic windows + living chrome */
+.window{transition:transform .5s cubic-bezier(.18,1.7,.32,1),box-shadow .25s}
+.window.dragging{transition:none;box-shadow:14px 18px 0 rgba(30,58,138,.4),0 34px 70px rgba(15,23,42,.4)}
+.titlebar{touch-action:none}
+.stage canvas{touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+@media(max-width:900px){.titlebar{cursor:grab;touch-action:none}}
+@media(prefers-reduced-motion:reduce){.window{transition:none}}
+
 </style>
 </head>
 <body>
@@ -161,7 +171,7 @@ footer{max-width:1280px;margin:0 auto;padding:18px;text-align:center;font-weight
           </div>
           <div class="stage" aria-label="Animated chrome 3D torus with sparkles">
             <canvas id="chrome3d"></canvas>
-            <span class="cap">◆ Live 3D chrome torus · drag windows on desktop</span>
+            <span class="cap">◆ Drag a title bar · stroke the chrome — it follows &amp; morphs</span>
           </div>
         </div>
       </div>
@@ -324,26 +334,41 @@ document.addEventListener("click", function(e){
   }
 });
 
-/* ---------- drag windows by title bar (desktop only) ---------- */
-var dragMQ = window.matchMedia("(min-width: 901px)");
+/* ---------- drag windows by title bar (mouse + touch, all sizes) ----------
+   Desktop: window stays where dropped. Phone (stacked): window stretches
+   elastically with a velocity tilt, then springs back so the stack and
+   360-390px layout can never break or overflow. */
 document.querySelectorAll(".window").forEach(function(w){
-  var bar = w.querySelector(".titlebar"), sx=0, sy=0, ox=0, oy=0, dragging=false;
+  var bar = w.querySelector(".titlebar"), sx=0, sy=0, ox=0, oy=0, lx=0, dragging=false, pid=null;
   bar.addEventListener("pointerdown", function(e){
-    if(!dragMQ.matches || e.target.closest("button")) return;
-    dragging = true; sx = e.clientX; sy = e.clientY;
+    if(e.target.closest("button")) return;
+    dragging = true; pid = e.pointerId; sx = lx = e.clientX; sy = e.clientY;
     var m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(w.style.transform || "");
     ox = m ? parseFloat(m[1]) : 0; oy = m ? parseFloat(m[2]) : 0;
-    bar.setPointerCapture(e.pointerId);
+    w.classList.add("dragging"); w.style.zIndex = ++zTop;
+    try{ bar.setPointerCapture(pid); }catch(err){}
   });
   bar.addEventListener("pointermove", function(e){
-    if(!dragging) return;
-    var nx = Math.max(-260, Math.min(260, ox + e.clientX - sx));
-    var ny = Math.max(-160, Math.min(320, oy + e.clientY - sy));
-    w.style.transform = "translate(" + nx + "px," + ny + "px)";
+    if(!dragging || e.pointerId !== pid) return;
+    var phone = window.innerWidth <= 900;
+    var limX = phone ? 16 : 260, limUp = phone ? 26 : 160, limDown = phone ? 72 : 320;
+    var nx = Math.max(-limX, Math.min(limX, ox + e.clientX - sx));
+    var ny = Math.max(-limUp, Math.min(limDown, oy + e.clientY - sy));
+    var tilt = reduced ? 0 : Math.max(-3.2, Math.min(3.2, (e.clientX - lx) * 0.14));
+    lx = e.clientX;
+    w.style.transform = "translate(" + nx + "px," + ny + "px) rotate(" + tilt + "deg)";
   });
-  ["pointerup","pointercancel"].forEach(function(ev){
-    bar.addEventListener(ev, function(){ dragging = false; });
-  });
+  function endDrag(e){
+    if(!dragging || (e && e.pointerId !== pid)) return;
+    dragging = false; w.classList.remove("dragging");
+    if(window.innerWidth <= 900){ w.style.transform = "translate(0px,0px) rotate(0deg)"; }
+    else{
+      var m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(w.style.transform || "");
+      if(m) w.style.transform = "translate(" + m[1] + "px," + m[2] + "px)";
+    }
+  }
+  bar.addEventListener("pointerup", endDrag);
+  bar.addEventListener("pointercancel", endDrag);
 });
 
 /* ---------- guestbook (demo, local only) ---------- */
@@ -383,6 +408,17 @@ function resize(){
   small = W < 520;
   if(reduced) draw(2.4);
 }
+var blobTX=0, blobTY=0, blobX=0, blobY=0, blobEnergy=0, blobLast=null;
+if(!reduced){
+  canvas.parentElement.addEventListener("pointermove", function(e){
+    var r = canvas.parentElement.getBoundingClientRect();
+    blobTX = Math.max(-1, Math.min(1, ((e.clientX-r.left)/r.width - .5) * 2));
+    blobTY = Math.max(-1, Math.min(1, ((e.clientY-r.top)/r.height - .5) * 2));
+    if(blobLast) blobEnergy = Math.min(1, blobEnergy + Math.hypot(e.clientX-blobLast[0], e.clientY-blobLast[1]) / 160);
+    blobLast = [e.clientX, e.clientY];
+  }, {passive:true});
+  canvas.parentElement.addEventListener("pointerleave", function(){ blobTX=0; blobTY=0; blobLast=null; });
+}
 var stops = [[30,64,175],[56,189,248],[255,255,255],[240,171,252],[236,72,153],[124,58,237],[255,255,255],[125,211,252]];
 function chromeColor(t, shade){
   t = ((t % 1) + 1) % 1;
@@ -399,14 +435,15 @@ function draw(time){
   var sky = ctx.createLinearGradient(0,0,0,H);
   sky.addColorStop(0,"rgba(255,255,255,.55)"); sky.addColorStop(.55,"rgba(255,255,255,0)"); sky.addColorStop(1,"rgba(236,72,153,.28)");
   ctx.fillStyle = sky; ctx.fillRect(0,0,W,H);
-  var cx = W/2, cy = H*0.46, R = Math.min(W,H)*0.30;
+  blobX += (blobTX-blobX)*0.07; blobY += (blobTY-blobY)*0.07; blobEnergy *= 0.965;
+  var cx = W/2 + blobX*W*0.17, cy = H*0.46 + blobY*H*0.13, R = Math.min(W,H)*0.30*(1+blobEnergy*0.07);
   var pool = ctx.createRadialGradient(cx,H*0.86,10,cx,H*0.86,R*1.7);
   pool.addColorStop(0,"rgba(124,58,237,.45)"); pool.addColorStop(1,"rgba(124,58,237,0)");
   ctx.fillStyle = pool;
   ctx.beginPath(); ctx.ellipse(cx,H*0.86,R*1.7,R*0.34,0,0,Math.PI*2); ctx.fill();
 
   var U = small ? 40 : 56, V = small ? 20 : 28;
-  var ax = 0.9 + Math.sin(time*0.35)*0.28, ay = time*0.55;
+  var ax = 0.9 + Math.sin(time*0.35)*0.28 + blobY*0.55, ay = time*0.55 + blobX*1.1;
   var cosX=Math.cos(ax), sinX=Math.sin(ax), cosY=Math.cos(ay), sinY=Math.sin(ay);
   var pts = [];
   for(var i=0;i<=U;i++){
@@ -414,7 +451,7 @@ function draw(time){
     var u = i/U*Math.PI*2;
     for(var j=0;j<=V;j++){
       var v = j/V*Math.PI*2;
-      var tube = R*0.42 * (1 + 0.14*Math.sin(u*3 + time*1.6)); /* blob morph */
+      var tube = R*0.42 * (1 + (0.14+blobEnergy*0.30)*Math.sin(u*3 + time*(1.6+blobEnergy*2.4)) + blobEnergy*0.10*Math.sin(u*6 - time*3.1)); /* living blob morph */
       var ring = R + tube*Math.cos(v);
       var x = ring*Math.cos(u), y = ring*Math.sin(u), z = tube*Math.sin(v);
       var nx = Math.cos(v)*Math.cos(u), ny = Math.cos(v)*Math.sin(u), nz = Math.sin(v);
@@ -481,11 +518,12 @@ function loop(now){
 resize();
 window.addEventListener("resize", resize);
 if(!reduced){
+  var stageVisible = true;
+  function chromePlay(){ if(!raf && stageVisible && !document.hidden){ start = performance.now() - 2400; raf = requestAnimationFrame(loop); } }
+  function chromePause(){ if(raf) cancelAnimationFrame(raf); raf = null; }
   raf = requestAnimationFrame(loop);
-  document.addEventListener("visibilitychange", function(){
-    if(document.hidden){ if(raf) cancelAnimationFrame(raf); raf = null; }
-    else if(!raf){ start = performance.now() - 2400; raf = requestAnimationFrame(loop); }
-  });
+  document.addEventListener("visibilitychange", function(){ document.hidden ? chromePause() : chromePlay(); });
+  if("IntersectionObserver" in window) new IntersectionObserver(function(en){ stageVisible = en[0].isIntersecting; stageVisible ? chromePlay() : chromePause(); }).observe(canvas);
 }
 })();
 </script>

@@ -30,6 +30,9 @@ Serial **07** of 10 portfolio demos. This is a **complete redesign**: it replace
 - No external assets, fonts or images — CSS/SVG/canvas only, so it loads fast on mobile data.
 - Hero 3D stage fills its window on desktop and phone (no tiny visual, no empty gap).
 
+## Signature wow moment (masterpiece pass)
+**Elastic windows + living chrome.** Every window drags by its title bar with mouse *and* touch at any width: on desktop it stays where dropped; on phone (stacked) it stretches elastically (±16px, velocity tilt, deepened shadow) then springs back with an overshoot ease, so the 360–390px stack can never break. Stroking the chrome stage (cursor or finger) makes the torus **follow the pointer and morph harder** — tube bulge, spin and size scale with stroke speed, then relax. Canvas pauses off-screen/tab-hidden; reduced-motion disables drag tilt/morph follow and renders the static frame.
+
 ## Replace-demo checklist (make it real)
 1. Replace Mim Chowdhury, role, city, stats, projects, prices and guestbook entries with real, permitted details; remove every DEMO label only then.
 2. Replace the WhatsApp placeholder `8801000000000` with the client's real `wa.me` link and prefilled message.
